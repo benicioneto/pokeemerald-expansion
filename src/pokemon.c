@@ -1300,6 +1300,23 @@ void CreateRandomMonWithIVs(struct Pokemon *mon, u16 species, u8 level, u8 fixed
     GiveMonInitialMoveset(mon);
 }
 
+void CreateMonLegacy(struct Pokemon *mon, u16 species, u8 level, u8 fixedIV, u8 hasFixedPersonality, u32 fixedPersonality, u8 otIdType, u32 fixedOtId)
+{
+    u32 personality = hasFixedPersonality ? fixedPersonality : Random32();
+    struct OriginalTrainerId otId = {otIdType, fixedOtId};
+    CreateMonWithIVs(mon, species, level, personality, otId, fixedIV);
+    GiveMonInitialMoveset(mon);
+}
+
+void CreateBoxMonLegacy(struct BoxPokemon *boxMon, u16 species, u8 level, u8 fixedIV, u8 hasFixedPersonality, u32 fixedPersonality, u8 otIdType, u32 fixedOtId)
+{
+    u32 personality = hasFixedPersonality ? fixedPersonality : Random32();
+    struct OriginalTrainerId otId = {otIdType, fixedOtId};
+    CreateBoxMon(boxMon, species, level, personality, otId);
+    SetBoxMonIVs(boxMon, fixedIV);
+    GiveBoxMonInitialMoveset(boxMon);
+}
+
 void CreateMon(struct Pokemon *mon, u16 species, u8 level, u32 personality, struct OriginalTrainerId trainerId)
 {
     u32 mail;
